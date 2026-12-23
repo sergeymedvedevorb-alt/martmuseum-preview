@@ -1,0 +1,17 @@
+# М’АРТ — правила сайта (19.11.2026)
+RewriteEngine On
+# www -> без www
+RewriteCond %{HTTP_HOST} ^www\.martmuseum\.ru$ [NC]
+RewriteRule ^(.*)$ https://martmuseum.ru/$1 [R=301,L]
+# /index.html -> /
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^ https://martmuseum.ru/%1 [R=301,L]
+# своя страница 404
+ErrorDocument 404 /404.html
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|woff2|css|js|mp4)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
